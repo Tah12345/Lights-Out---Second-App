@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lights Out — Puzzle ยาก (Web App)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Lights Out — ปริศนาโหมดยาก</h1>
+      <p class="subtitle">
+        คลิกช่องเพื่อสลับสถานะ <strong>ช่องนั้น + 4 ทิศ</strong> เป้าหมายคือ
+        <strong>ปิดไฟทั้งหมด</strong> ให้ได้ด้วยจำนวนคลิกน้อยที่สุด
+      </p>
+    </header>
+
+    <!-- กติกา -->
+    <section class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">กติกา</h2>
+      <ul>
+        <li>บอร์ดเริ่มต้นขนาด <strong>7×7 (ยาก)</strong> — ปรับขนาดได้</li>
+        <li>คลิก 1 ครั้ง จะสลับสถานะช่องที่คลิกและเพื่อนบ้าน <strong>บน‑ล่าง‑ซ้าย‑ขวา</strong></li>
+        <li>ปิดไฟทั้งหมด = <strong>ชนะ</strong></li>
+        <li>ทุกด่านที่สร้างใหม่ <strong>รับประกันว่าแก้ได้</strong> (สุ่มจากทางแก้)</li>
+      </ul>
+    </section>
+
+    <!-- สถานะ -->
+    <section class="status-bar" aria-live="polite">
+      <div class="stat">
+        <span class="label">เวลา:</span>
+        <strong id="time">00:00</strong>
+      </div>
+      <div class="stat">
+        <span class="label">จำนวนคลิก:</span>
+        <strong id="moves">0</strong>
+      </div>
+      <div class="stat best">
+        <span class="label">สถิติที่ดีที่สุด:</span>
+        <strong id="best">—</strong>
+      </div>
+      <div class="controls">
+        <button id="start" class="btn primary">▶ เริ่มเกม</button>
+        <button id="new" class="btn">สุ่มด่านใหม่</button>
+        <button id="reset" class="btn ghost">รีเซ็ต</button>
+        <button id="undo" class="btn ghost">ย้อนกลับ</button>
+      </div>
+    </section>
+
+    <!-- ตัวเลือก -->
+    <section class="options">
+      <div class="opt-row">
+        <label for="size">ขนาดบอร์ด:</label>
+        <select id="size">
+          <option value="5">5 × 5 (ปานกลาง)</option>
+          <option value="6">6 × 6 (ค่อนข้างยาก)</option>
+          <option value="7" selected>7 × 7 (ยาก)</option>
+          <option value="8">8 × 8 (โหด)</option>
+          <option value="9">9 × 9 (สุดโหด)</option>
+        </select>
+
+        <label for="scramble">ความซับซ้อน:</label>
+        <select id="scramble">
+          <option value="10">10 คลิกสุ่ม</option>
+          <option value="20">20 คลิกสุ่ม</option>
+          <option value="30" selected>30 คลิกสุ่ม</option>
+          <option value="45">45 คลิกสุ่ม</option>
+          <option value="60">60 คลิกสุ่ม</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- กระดาน -->
+    <section class="board-wrap">
+      <div id="grid" class="grid" role="grid" aria-label="ตาราง Lights Out"></div>
+    </section>
+
+    <!-- ผลลัพธ์ -->
+    <div id="overlay" class="overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <h3 id="result-title">เยี่ยมมาก! 🎉</h3>
+        <p class="win-text" id="result-text"></p>
+        <div class="stats-summary">
+          <div><span>เวลา:</span> <strong id="final-time">00:00</strong></div>
+          <div><span>จำนวนคลิก:</span> <strong id="final-moves">0</strong></div>
+          <div><span>ขนาดบอร์ด:</span> <strong id="final-size">7×7</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="play-again" class="btn primary">เล่นอีกครั้ง</button>
+          <button id="close-modal" class="btn ghost">ปิด</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <small>สร้างด้วย HTML • CSS • JavaScript — รองรับทั้งคอมและมือถือ</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
